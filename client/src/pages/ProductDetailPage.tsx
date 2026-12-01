@@ -21,9 +21,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { trackAddToCart } from '@/lib/analytics';
 import { formatPrice, getInventoryStatus } from '@/lib/format';
+import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function ProductDetailPage() {
   const { slug = '' } = useParams();
+  const { content } = useStoreContentStore();
   const [product, setProduct] = useState<Product | null>(null);
   const [related, setRelated] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -96,9 +98,10 @@ export function ProductDetailPage() {
     );
   }
 
+  const usesLiveInventory = storeConfig.features.useDatabaseCMS;
   const inventory = getInventoryStatus(product, activeVariant?.sku);
-  const isSoldOut = inventory.status === 'sold_out';
-  const maxQty = Math.max(1, inventory.available);
+  const isSoldOut = usesLiveInventory && inventory.status === 'sold_out';
+  const maxQty = usesLiveInventory ? Math.max(1, inventory.available) : 99;
 
   const handlePrimaryAction = () => {
     if (isSoldOut) return;
@@ -126,10 +129,17 @@ export function ProductDetailPage() {
     }
   };
 
+  const social = content.socialLinks ?? storeConfig.meta.socialLinks;
+  const socialInquiryLabel = social.messenger?.trim()
+    ? 'Inquire via Messenger'
+    : social.viber?.trim()
+      ? 'Inquire via Viber'
+      : 'Inquire to Order';
+
   const ctaLabel = isSoldOut
     ? 'Sold Out'
     : storeConfig.features.checkoutMode === 'social_inquiry'
-      ? 'Inquire via Messenger'
+      ? socialInquiryLabel
       : 'Add to Bag';
 
   return (

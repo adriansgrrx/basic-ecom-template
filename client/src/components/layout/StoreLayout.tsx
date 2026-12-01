@@ -1,3 +1,4 @@
+import { storeConfig } from '@tenant/store.config';
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CartDrawer } from '@/components/commerce/CartDrawer';
@@ -39,13 +40,16 @@ export function StoreLayout({ children }: StoreLayoutProps) {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, search, hash]);
 
+  const usesDatabaseCMS = storeConfig.features.useDatabaseCMS;
+  const usesDirectCheckout = storeConfig.features.checkoutMode === 'direct_order_form';
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <AdminBar />
+      {usesDatabaseCMS && <AdminBar />}
       <StoreHeader />
       <main className="flex-1">{children}</main>
       <StoreFooter />
-      <CartDrawer />
+      {usesDirectCheckout && <CartDrawer />}
       <CookieBanner />
     </div>
   );

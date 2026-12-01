@@ -18,6 +18,8 @@ export function App() {
   const showTierShowcase = Boolean(
     storeConfig.features.enableTierShowcase && storeConfig.tierShowcase
   );
+  const usesDirectCheckout = storeConfig.features.checkoutMode === 'direct_order_form';
+  const usesDatabaseCMS = storeConfig.features.useDatabaseCMS;
 
   return (
     <MotionProvider>
@@ -28,11 +30,11 @@ export function App() {
             <Route path="/products" element={<AllProductsPage />} />
             <Route path="/products/:slug" element={<ProductDetailPage />} />
             <Route path="/collections/:slug" element={<CollectionPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
+            {usesDirectCheckout && <Route path="/checkout" element={<CheckoutPage />} />}
             {showTierShowcase && <Route path="/plans" element={<PlansPage />} />}
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
-            <Route path="/admin" element={<AdminPage />} />
+            {usesDatabaseCMS && <Route path="/admin" element={<AdminPage />} />}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </StoreLayout>

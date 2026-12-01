@@ -13,6 +13,7 @@ import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function PrivacyPolicyPage() {
   const { content } = useStoreContentStore();
+  const usesDirectCheckout = storeConfig.features.checkoutMode === 'direct_order_form';
   const brandName = content.brandName || storeConfig.meta.brandName;
   const supportEmail = content.supportEmail || storeConfig.meta.supportEmail;
   const supportPhone = content.supportPhone ?? storeConfig.meta.supportPhone ?? '';
@@ -59,8 +60,9 @@ export function PrivacyPolicyPage() {
             1. Information We Collect
           </h2>
           <p>
-            When you submit a direct order or subscribe to updates on {brandName}, we collect only
-            the personal information necessary to process and fulfill your request:
+            {usesDirectCheckout
+              ? `When you submit a direct order or subscribe to updates on ${brandName}, we collect only the personal information necessary to process and fulfill your request:`
+              : `When you send an order inquiry via Messenger or Viber, or subscribe to updates on ${brandName}, we collect only the personal information you share to process and fulfill your order:`}
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>Contact details: full name, Philippine mobile number, and email address.</li>
@@ -78,7 +80,11 @@ export function PrivacyPolicyPage() {
           </h2>
           <p>We use the information you provide strictly to:</p>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li>Reserve inventory and confirm your direct order via SMS, email, or Messenger/Viber.</li>
+            <li>
+              {usesDirectCheckout
+                ? 'Reserve inventory and confirm your direct order via SMS, email, or Messenger/Viber.'
+                : 'Respond to your product inquiries and confirm availability and shipping via Messenger, Viber, or SMS.'}
+            </li>
             <li>Coordinate nationwide Philippine shipping and delivery with our courier partners.</li>
             <li>Provide customer support, order status updates, and handle size exchanges.</li>
           </ul>
@@ -93,11 +99,12 @@ export function PrivacyPolicyPage() {
             3. Browser Storage &amp; Cookies
           </h2>
           <p>
-            {brandName} uses essential browser storage to keep items in your shopping bag and
-            remember your cookie preferences between visits. If you accept optional analytics
-            cookies via our cookie banner, we may collect anonymized usage metrics to improve store
-            performance and shopping experience. You can clear cookies or browser storage at any
-            time from your browser settings.
+            {usesDirectCheckout
+              ? `${brandName} uses essential browser storage to keep items in your shopping bag and remember your cookie preferences between visits.`
+              : `${brandName} uses essential browser storage to remember your cookie preferences between visits.`}{' '}
+            If you accept optional analytics cookies via our cookie banner, we may collect anonymized
+            usage metrics to improve store performance and shopping experience. You can clear
+            cookies or browser storage at any time from your browser settings.
           </p>
         </section>
 

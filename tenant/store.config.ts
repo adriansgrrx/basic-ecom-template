@@ -1,7 +1,7 @@
 import type { StoreConfig } from '../shared/types';
 
 export const storeConfig: StoreConfig = {
-  tier: 'growth',
+  tier: 'basic',
   meta: {
     brandName: 'YourBrand',
     tagline: 'Your Brand Tagline',
@@ -24,16 +24,16 @@ export const storeConfig: StoreConfig = {
     },
   },
   features: {
-    useDatabaseCMS: true,
-    checkoutMode: 'direct_order_form',
-    showExactStockCount: true,
+    useDatabaseCMS: false,
+    checkoutMode: 'social_inquiry',
+    showExactStockCount: false,
     enableNewsletter: true,
     enableVideoBanner: true,
     enablePressQuotes: true,
     enableFaqSection: true,
     enableCookieBanner: true,
     enableTierShowcase: true,
-    enableStorePickup: true,
+    enableStorePickup: false,
   },
   analytics: {
     ga4MeasurementId: '',
@@ -124,7 +124,7 @@ export const storeConfig: StoreConfig = {
     },
   ],
   sections: {
-    announcementText: 'Nationwide PH delivery available · Direct order confirmation via SMS & Messenger',
+    announcementText: 'Nationwide PH delivery available · 1-click order inquiry via Messenger & Viber',
     heroHeadline: 'Movement, simplified.',
     heroSubheadline: 'Simple, comfortable pieces made for daily wear.',
     heroCtaLabel: 'SHOP CORE COLLECTION',
@@ -167,9 +167,9 @@ export const storeConfig: StoreConfig = {
     newsletterSubtitle: 'Get notified first on restocks and new releases.',
     faqs: [
       {
-        question: 'How does direct ordering work?',
+        question: 'How do I place an order?',
         answer:
-          'Add your items to the bag, enter your delivery details, and place your order. You will get an Order Number right away, and we will message you to confirm stock and shipping.',
+          'Choose your preferred size, color, and quantity on any product page, then tap the Messenger or Viber inquiry button. Your selected item details are pre-filled so we can confirm availability and shipping right away.',
       },
       {
         question: 'How long does delivery take across the Philippines?',
@@ -179,7 +179,7 @@ export const storeConfig: StoreConfig = {
       {
         question: 'What is your size exchange policy?',
         answer:
-          'Unworn items with original tags may be exchanged within 7 days of delivery, subject to available stock. Message us on Messenger or Viber with your Order Number to arrange an exchange.',
+          'Unworn items with original tags may be exchanged within 7 days of delivery, subject to available stock. Message us on Messenger or Viber with your order details to arrange an exchange.',
       },
     ],
   },
@@ -215,6 +215,7 @@ export const storeConfig: StoreConfig = {
           'With domain name and hosting',
         ],
         ctaLabel: 'Inquire about Basic',
+        highlighted: true,
         features: [
           'SEO-ready (boosts your online presence)',
           'Mobile-friendly storefront (Home, Catalog, Collections, Product pages)',
@@ -237,7 +238,6 @@ export const storeConfig: StoreConfig = {
         ],
         ctaLabel: 'Inquire about Growth',
         inheritsLabel: 'Everything in Basic, plus:',
-        highlighted: true,
         features: [
           'Private Admin Dashboard for mobile and desktop',
           'Shopping bag and PH delivery checkout with auto order numbers',

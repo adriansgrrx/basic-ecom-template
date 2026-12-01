@@ -1,4 +1,5 @@
 import type { Product } from '@shared/types';
+import { storeConfig } from '@tenant/store.config';
 import { Badge } from '@/components/ui/badge';
 import { getInventoryStatus } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -16,6 +17,10 @@ export function InventoryBadge({
   showAvailable = false,
   className,
 }: InventoryBadgeProps) {
+  if (!storeConfig.features.useDatabaseCMS) {
+    return null;
+  }
+
   const { status, label } = getInventoryStatus(product, variantSku);
 
   if (status === 'available' && !showAvailable) {

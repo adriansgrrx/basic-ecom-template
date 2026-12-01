@@ -13,6 +13,7 @@ import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function TermsPage() {
   const { content } = useStoreContentStore();
+  const usesDirectCheckout = storeConfig.features.checkoutMode === 'direct_order_form';
   const brandName = content.brandName || storeConfig.meta.brandName;
   const supportEmail = content.supportEmail || storeConfig.meta.supportEmail;
   const supportPhone = content.supportPhone ?? storeConfig.meta.supportPhone ?? '';
@@ -56,12 +57,14 @@ export function TermsPage() {
       <div className="max-w-3xl space-y-8 text-sm text-muted-foreground leading-relaxed">
         <section className="space-y-2.5">
           <h2 className="text-base font-semibold text-foreground tracking-tight">
-            1. Direct Ordering &amp; Stock Reservation
+            {usesDirectCheckout
+              ? '1. Direct Ordering & Stock Reservation'
+              : '1. Order Inquiries & Confirmation'}
           </h2>
           <p>
-            Submitting a direct order on {brandName} generates an Order Number and temporarily
-            reserves your selected items. Orders are not finalized until our team verifies your
-            delivery details and confirms your order via SMS, email, or Messenger/Viber.
+            {usesDirectCheckout
+              ? `Submitting a direct order on ${brandName} generates an Order Number and temporarily reserves your selected items. Orders are not finalized until our team verifies your delivery details and confirms your order via SMS, email, or Messenger/Viber.`
+              : `Orders on ${brandName} are initiated through our Messenger or Viber inquiry buttons with your selected product details. Orders are finalized once our team confirms item availability, delivery details, and total amount with you directly.`}
           </p>
         </section>
 
@@ -70,9 +73,10 @@ export function TermsPage() {
             2. Pricing &amp; Availability
           </h2>
           <p>
-            All prices are listed in Philippine Pesos ({storeConfig.meta.currencyCode}). While we
-            maintain live inventory counts, we reserve the right to cancel or adjust orders in the
-            event of stock discrepancies, pricing errors, or unverified delivery information.
+            All prices are listed in Philippine Pesos ({storeConfig.meta.currencyCode}).{' '}
+            {usesDirectCheckout
+              ? 'While we maintain live inventory counts, we reserve the right to cancel or adjust orders in the event of stock discrepancies, pricing errors, or unverified delivery information.'
+              : 'Product availability is confirmed directly during your Messenger or Viber inquiry, and we reserve the right to update prices or cancel orders in the event of stock discrepancies, pricing errors, or unverified delivery information.'}
           </p>
         </section>
 
@@ -93,9 +97,11 @@ export function TermsPage() {
             4. Cancellations &amp; Size Exchanges
           </h2>
           <p>
-            You may request an order cancellation prior to dispatch by contacting us with your Order
-            Number. Unworn items in original condition with tags intact may be exchanged for another
-            size within 7 days of delivery, subject to available stock.
+            {usesDirectCheckout
+              ? 'You may request an order cancellation prior to dispatch by contacting us with your Order Number.'
+              : 'You may request an order cancellation prior to dispatch by messaging us on Messenger or Viber with your order details.'}{' '}
+            Unworn items in original condition with tags intact may be exchanged for another size
+            within 7 days of delivery, subject to available stock.
           </p>
         </section>
 

@@ -1,4 +1,5 @@
 import type { Product } from '@shared/types';
+import { storeConfig } from '@tenant/store.config';
 import { Link } from 'react-router-dom';
 import { InventoryBadge } from '@/components/commerce/InventoryBadge';
 import { formatPrice, getInventoryStatus } from '@/lib/format';
@@ -11,7 +12,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { status } = getInventoryStatus(product);
-  const isSoldOut = status === 'sold_out';
+  const isSoldOut = storeConfig.features.useDatabaseCMS && status === 'sold_out';
 
   return (
     <Link
