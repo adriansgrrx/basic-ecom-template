@@ -1,23 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "growth-ecom-template",
+  "name": "basic-ecom-template",
   "main": "./worker.ts",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
   "vars": {
-    "CANONICAL_HOST": "growth.adrianesguerra.site"
+    "CANONICAL_HOST": "basic.adrianesguerra.site"
   },
   "routes": [
     {
-      "pattern": "growth.adrianesguerra.site",
-      "custom_domain": true
-    },
-    {
-      "pattern": "growthteir.shop",
-      "custom_domain": true
-    },
-    {
-      "pattern": "www.growthteir.shop",
+      "pattern": "basic.adrianesguerra.site",
       "custom_domain": true
     }
   ],
