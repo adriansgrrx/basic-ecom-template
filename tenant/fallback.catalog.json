@@ -1,370 +1,220 @@
 [
   {
-    "id": "prod-ribbed-long-sleeve",
-    "slug": "ribbed-long-sleeve-top",
-    "name": "Ribbed Long Sleeve Top",
-    "description": "Soft, second-skin ribbed knit engineered for breathable comfort from warm-up to everyday layering.",
-    "price": 1490,
-    "category": "Long Sleeves",
-    "collectionSlug": "yourbrand-core",
-    "collectionName": "YourBrand Core",
-    "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDeBmaROjM1DgoOihxLEKTZUOkM1eCKlOim3sORCADxb7ObK1VEVWVx4shXhcXcHGqo0Wce5BYXaKua84oan_WF2ufQENtlgW4R6JIk4_IM0fYDzmfdB2GY7A8C9mRTx2QEAqUXExccaV1lzHMcDIwjMyeYaR1YMQY0c1-q5LugPy3gnJufokvUl5jucH9QYm7mpTm6u8PhYnowEDm2-LU2ZLYBze-O3h6YqhmF9oL-",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAe9IeKOHCCkRSVu4S-AzuxlEWeR4s_iwFCm_b5XMPwSK_hI6etIV2Pmr1t9HkMg10wKb50h3NLqrn7xOciV1oouUGxUiNuKyqXauF_J9Dlb2xwgDMZ5XyaYKaWv_RtSLK3yhtJPXeUuctvn1gatqv94B4oEjlCZpJ9buqOEp9Hw38nCZPtSnHT6GDwrOXBGMxt4LukFYBeUJ4d2_yn8DUOJydRY2X6YzI0tjv8ENrr"
-    ],
-    "colors": ["Sand", "Charcoal"],
-    "sizes": ["S", "M", "L", "XL"],
-    "hasVariants": true,
-    "variants": [
-      { "sku": "RLS-SND-S", "size": "S", "color": "Sand", "stockCount": 12, "reservedCount": 0 },
-      { "sku": "RLS-SND-M", "size": "M", "color": "Sand", "stockCount": 8, "reservedCount": 2 },
-      { "sku": "RLS-SND-L", "size": "L", "color": "Sand", "stockCount": 4, "reservedCount": 1 },
-      { "sku": "RLS-CHR-S", "size": "S", "color": "Charcoal", "stockCount": 10, "reservedCount": 0 },
-      { "sku": "RLS-CHR-M", "size": "M", "color": "Charcoal", "stockCount": 2, "reservedCount": 0 },
-      { "sku": "RLS-CHR-L", "size": "L", "color": "Charcoal", "stockCount": 0, "reservedCount": 0 }
-    ],
-    "stockCount": 36,
-    "reservedCount": 3,
-    "lowStockThreshold": 5,
-    "isFeatured": true,
-    "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Fine 2x2 micro-rib cotton-modal blend", "Contouring mock neckline", "Reinforced shoulder seams"] },
-      { "title": "FIT & SIZE", "content": ["Fitted silhouette. True to size."] },
-      { "title": "FABRIC & CARE", "content": ["92% Cotton, 8% Elastane. Machine wash cold, lay flat to dry."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days across the Philippines. 7-day size exchange."] }
-    ]
-  },
-  {
-    "id": "prod-relaxed-jogger-pant",
-    "slug": "relaxed-jogger-pant",
-    "name": "Relaxed Jogger Pant",
-    "description": "Tapered everyday lounge and travel pant featuring a brushed interior and internal drawcord waist.",
-    "price": 2190,
+    "id": "6b02f8509b825e57b73b8627",
+    "slug": "nike-club-mens-oversized-woven-tracksuit-bottoms",
+    "name": "Nike Club Men's Oversized Woven Tracksuit Bottoms",
+    "description": "Lightweight, roomy, and built for all-day comfort, these oversized track pants deliver effortless streetwear style with a clean, cuffed finish.\n• Material: 100% Nylon body with 100% Polyester mesh lining\n• Fit: Oversized fit through the seat and thighs\n• Waist & Cuffs: Elastic waistband with internal drawcord and gathered ankle cuffs\n• Design: Side hand pockets and embroidered Nike Futura logo",
+    "price": 3599,
     "category": "Joggers",
     "collectionSlug": "yourbrand-core",
     "collectionName": "YourBrand Core",
     "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDAlfVP5P_d3Ku0thOrR0lo4OYoExQbVuszbw0Ws6jh_fk3PjlHM3sGYz6DipkoYJqUdpyfZc5ausjvDykgkie4vzragLyXQyEwmkFQqbx6fGZU22jJo279FnOaNhgg4J77NM87eKgdH6ifyHxV5DyBMsG6QTZMqKbkzeAhHDXOa_pu94m219QagOPWJfkuQdcplTCKRKOgc5Cb2lhIgf-q6Lpt5XDlJgtZetNOwzh9",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCkIi31QVGvkqV9kLzxAWQIz8uUmul8resqv8-MLLo09ZaLFq5rwynj8vzcANsGw_XggrTSZ3KjuXkxtHzYxPraJgqvGlCxcFgtboR1_HdZhE3lcgWPt3vckNHmPIKP_x39eM72JCPFIxpHlO1u4OHre9oZYw7Pz6pT7xyx3Bp9UKyjMjv_fVYUOdVLel7d7EsThacKZcBZ0YaLKNlezok0Utp5jS04AR-cSHGPb_OR"
-    ],
-    "colors": ["Charcoal", "Black"],
-    "sizes": ["S", "M", "L", "XL"],
-    "hasVariants": true,
-    "variants": [
-      { "sku": "RJP-CHR-S", "size": "S", "color": "Charcoal", "stockCount": 14, "reservedCount": 1 },
-      { "sku": "RJP-CHR-M", "size": "M", "color": "Charcoal", "stockCount": 10, "reservedCount": 0 },
-      { "sku": "RJP-CHR-L", "size": "L", "color": "Charcoal", "stockCount": 7, "reservedCount": 0 },
-      { "sku": "RJP-BLK-M", "size": "M", "color": "Black", "stockCount": 5, "reservedCount": 2 }
-    ],
-    "stockCount": 36,
-    "reservedCount": 3,
-    "lowStockThreshold": 5,
-    "isFeatured": true,
-    "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["360gsm loopback French terry", "Deep side-seam welt pockets", "Elasticated ankle cuffs"] },
-      { "title": "FIT & SIZE", "content": ["Relaxed through hip and thigh with a clean taper."] },
-      { "title": "FABRIC & CARE", "content": ["100% Organic Cotton. Machine wash cold with like colors."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days across the Philippines."] }
-    ]
-  },
-  {
-    "id": "prod-crewneck-sweatshirt",
-    "slug": "crewneck-sweatshirt",
-    "name": "Crewneck Sweatshirt",
-    "description": "A heavyweight crewneck designed for everyday comfort with a structured, premium feel.",
-    "price": 2490,
-    "category": "Sweatshirts",
-    "collectionSlug": "yourbrand-core",
-    "collectionName": "YourBrand Core",
-    "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDKFjvKJi7OWzhY7CbH8AEyQNm7-foRxZ80Y78xksF-U3uftmxmuq2GZRqatFgjsjvwKzc3Gdm3dPaVWdwI4N2kG3V7y0yjcYt2Jw_eLL4Z6m3wIQH7v0WX5pOb2WWGiX5JjOjereS_vNwe_g5hJM58-TZTSKp2FKo1I5RT-h4ZOkGj2dvzRR5rGMDkjf4EgOQ2lp8p9OcdoLUdIsWrxPu5U0Q7YYirPm9zMy-ewxO0",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB9f1dfQ20X2nMgwilTCY589mNziTU1HcJO-u2fJDUDsnhulWxBCW7IAKK6e1P1QG7aWm_T9LLkDoA2gSczSAdh6okOrUXmE5Xs0v_2VJpYKJS1ewHDIQuXEILl_7Bx9-DDRaSFroOSVALCe_nYtRulJT1O7LizqQ41Gv7i2Ij1XK7MHLOSAL9_kZrX52lw7lgCZuC84ao4kDM6cB9cOUpDgt-McsUMXt6tzZ9dfZ5u",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDb04UQHLHxmkemcHRXU6AXyqWw5T__Ew7CSriLlqmwQLXni0e8nc58XsCfJtRErB_A047rpebtZVbHESq5fEIzb1Rrr3qtNvrHTkRuhQGmSBy8t0BLaw2R9SEUXflF8tKPTORDcRvrtlp0bOQlSzjevTi7kkBPev-62FnsD9qvRV-3ji4OyesBfG6EhSaG60ebwogEGR0x8GxR_XxWX9M2CdGRIbdKxlydYxR_4m5U",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDnpW1OHQWaq43JfG-vdLVUWD6q6BDuSb1BzScTIDppLRhCRObdxZdfdu2PIuHlS0oRBbXSXIxcL5jPEVlOmsQgChNaePIAFwVmXLYFGGOppyOvQj3L64MUjeLbyqnoN5stQyVaH0EKfbPWACKMpKyAT2M4fgDp7VN7za28wEeY8xQU6wG0O9LQaTxKWrZ_tBLIeebJybEXyWaWpUZDPx0NF2NigJvQfgXP9jJvkhgu",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDHzWIdXrPrukcOMfvf-GMplZBGc-TbcGu7lRQvBplvq6E8DXSYDjcjt6BGUDvg6mtrBwd5MWh5ML2Si7aCKA4LfGbFjqBH5KyaGbLm28CrGadH_2TQdAyJcG_gYiZ_pJqddRp_Ll50PLJvQ_98nFHH2O7XM8Sz05svA7CEXFJWayVUlkF1SlTxRHQaS_pcJdrOh8a0yJ7AcR9efxMYZoTzfmkn7H3-PTI0zQBuv_i8"
-    ],
-    "colors": ["Sand", "Charcoal", "Olive"],
-    "sizes": ["S", "M", "L", "XL"],
-    "hasVariants": true,
-    "variants": [
-      { "sku": "CNS-SND-S", "size": "S", "color": "Sand", "stockCount": 10, "reservedCount": 1 },
-      { "sku": "CNS-SND-M", "size": "M", "color": "Sand", "stockCount": 12, "reservedCount": 0 },
-      { "sku": "CNS-SND-L", "size": "L", "color": "Sand", "stockCount": 8, "reservedCount": 0 },
-      { "sku": "CNS-CHR-M", "size": "M", "color": "Charcoal", "stockCount": 4, "reservedCount": 1 },
-      { "sku": "CNS-OLV-L", "size": "L", "color": "Olive", "stockCount": 6, "reservedCount": 0 }
-    ],
-    "stockCount": 40,
-    "reservedCount": 2,
-    "lowStockThreshold": 5,
-    "isFeatured": true,
-    "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Heavyweight 450gsm organic cotton fleece", "Ribbed collar, cuffs, and hem", "Pre-shrunk fabric to maintain tailored shape"] },
-      { "title": "FIT & SIZE", "content": ["Classic relaxed fit. Fits true to size. Choose one size up for an oversized drape."] },
-      { "title": "FABRIC & CARE", "content": ["100% Combed Ring-Spun Cotton. Machine wash cold inside out."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Standard PH delivery 1-5 business days. 7-day exchange policy."] }
-    ]
-  },
-  {
-    "id": "prod-studio-zip-jacket",
-    "slug": "studio-zip-jacket",
-    "name": "Studio Zip Jacket",
-    "description": "Streamlined zip layer designed for warmups, cool downs, and everywhere in between.",
-    "price": 3290,
-    "category": "Jackets",
-    "collectionSlug": "outer-layers",
-    "collectionName": "Outer Layers",
-    "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDzQ6Z5ZDbabEEQ2MA78WRUh2vccWibOtcC6FCWkfr-UUdisLW9H7BI_oSp25wUDkp37qQ5mu54IhOnakpqD_YJXBgfz-897_76r_ALPRSPefyKyLiCCQBP0CuQAV4h9KYE4KQ4N219A49OQ5n2SzhRh1s9skO7hSQR0DNp8wpcxYWrevxqStQMHzDg4_0NFgs9xG5TCQwifiuGcQ4nQnyFF6jGz-ibvwBN7mC6ii_1",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBx0-TK7L0RifIUWnN9_vZrvqgVMj6L_et4mnD_CQda2NXGyLVz-s4-GHKzeNevltavHdLr-Q3TrA7yc9a9ZTUiaIrEvWz9hYi7NWzPCADbog29fXobmH6c08QRSgRzExMu-QP4jdfUo3l3BC_LB1A8J0cZ_wW__EjfKDm5QePP8yEbcHIJpnnt1l_WA9WJktlsrEOfJ3K4SKDge7i6lEgkh1qInNj9wreRtQmeeiuX",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBTg24xhBKDURQiGqS6vuZVldpyZ4T_-S382CrxGExm_WcEHif7xPcrMCVY2ytNWyw6VWz-EFeKtD7d46HzDSKWQBR8mBSy3MvRoGtdptnyezNgGp7_7xaJpF5DiSG0CcISAIhdmpAZSWeu5OvrCrXjg5dezuelAjJA-ymamTuPaNIKNuKQuIjM1SlqzcZqCvwm7kYR7V1I_JIIpZzXZLLGHh8eFAciD0QVzdUYVeUB"
-    ],
-    "colors": ["Black", "Olive"],
-    "sizes": ["S", "M", "L", "XL"],
-    "hasVariants": true,
-    "variants": [
-      { "sku": "SZJ-BLK-S", "size": "S", "color": "Black", "stockCount": 6, "reservedCount": 0 },
-      { "sku": "SZJ-BLK-M", "size": "M", "color": "Black", "stockCount": 5, "reservedCount": 2 },
-      { "sku": "SZJ-BLK-L", "size": "L", "color": "Black", "stockCount": 4, "reservedCount": 0 },
-      { "sku": "SZJ-OLV-M", "size": "M", "color": "Olive", "stockCount": 3, "reservedCount": 0 }
-    ],
-    "stockCount": 18,
-    "reservedCount": 2,
-    "lowStockThreshold": 5,
-    "isFeatured": true,
-    "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Matte two-way YKK front zipper", "Concealed chest zip pocket", "Water-repellent woven shell"] },
-      { "title": "FIT & SIZE", "content": ["Structured regular fit with articulated sleeves."] },
-      { "title": "FABRIC & CARE", "content": ["88% Recycled Nylon, 12% Spandex. Gentle cold wash."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days across the Philippines."] }
-    ]
-  },
-  {
-    "id": "prod-lightweight-training-short",
-    "slug": "lightweight-training-short",
-    "name": "Lightweight Training Short",
-    "description": "Four-way stretch 6-inch training short with laser-perforated side panels for warm Philippine weather.",
-    "price": 1290,
-    "category": "Shorts",
-    "collectionSlug": "studio-training",
-    "collectionName": "Studio & Training",
-    "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB7g9HBk7kAnHXAs5fOwX31S8zwH5UydZpzBdQWRGWiMvowI9iAofilEtgterE3LyJ9gbsAzeR1qkX6RnWZi_Lsz--gVzUsNJ6jrjJsJn3qwlctzBcowxui1ztYH86xee6vnDPwErQL5lOetktKbzu8w9mqUQhwlXlHTAK8YPJOU8WDN0sMD8yUz7aDuAkJQee7GfnXbZLgFTcfN46byaDb-65HxDi63tEfzXeVfXLY"
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356749/storefront/products/hdby3alkyekxxnsln2m5.jpg"
     ],
     "colors": ["Black"],
     "sizes": ["S", "M", "L", "XL"],
     "hasVariants": false,
     "variants": [],
-    "stockCount": 4,
-    "reservedCount": 1,
-    "lowStockThreshold": 5,
-    "isFeatured": true,
-    "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Quick-dry 4-way stretch weave", "Zippered rear key pocket", "6-inch inseam"] },
-      { "title": "FIT & SIZE", "content": ["Athletic cut. True to size."] },
-      { "title": "FABRIC & CARE", "content": ["86% Polyester, 14% Elastane."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships nationwide across the Philippines."] }
-    ]
-  },
-  {
-    "id": "prod-travel-hoodie",
-    "slug": "travel-hoodie",
-    "name": "Travel Hoodie",
-    "description": "Double-lined structured hood and hidden passport pocket built for commutes and flights.",
-    "price": 2790,
-    "category": "Hoodies",
-    "collectionSlug": "outer-layers",
-    "collectionName": "Outer Layers",
-    "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDrQ_z9rJU4-veRMI9jZM1mH3CiwHctga8Mjx6LEVzw4BA8PnT2YZCS-fZcYKqfff5BBgoeiVPPdZxKtpAvPMxZfrsoUgjeKo2swx7jGdM-q0bzXqfqKlJ5glPY3cGSIv6cau7wbAz5R-EZMBmYQMh0fIFVnSOr4BLGMdJOKaBgRXKgMyi0RDS1fpUB1oe32ksXvRhy5TojlPvk4HY5vsiVAepOd0meO1Zc8kZyhW5-"
-    ],
-    "colors": ["Charcoal", "Black"],
-    "sizes": ["S", "M", "L", "XL"],
-    "hasVariants": false,
-    "variants": [],
-    "stockCount": 14,
+    "stockCount": 10,
     "reservedCount": 0,
     "lowStockThreshold": 4,
     "isFeatured": true,
     "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["420gsm breathable French terry", "Hidden interior zip pocket", "No-drawcord clean neckline"] },
-      { "title": "FIT & SIZE", "content": ["Slightly boxy modern fit."] },
-      { "title": "FABRIC & CARE", "content": ["100% Cotton. Machine wash cold."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days."] }
-    ]
+    "details": []
   },
   {
-    "id": "prod-warm-up-overshirt",
-    "slug": "warm-up-overshirt",
-    "name": "Warm-Up Overshirt",
-    "description": "Structured brushed twill overshirt that layers cleanly over tees and ribbed tops.",
-    "price": 2490,
-    "category": "Jackets",
-    "collectionSlug": "outer-layers",
-    "collectionName": "Outer Layers",
+    "id": "6b02f76f9b825e57b73b8618",
+    "slug": "ralph-lauren-striped-stretch-poplin-shirt",
+    "name": "Ralph Lauren Striped Stretch-Poplin Shirt",
+    "description": "Soft, breathable stretch cotton blend shirt with a classic grey stripe that moves easily from office hours to casual weekends.\n\n• Material: 91% Cotton, 9% Elastane\n• Collar & Closure: Classic button-down collar with front button fastening\n• Sleeves: Long sleeves with buttoned cuffs\n• Design: Striped pattern, rear box pleat, curved hem, and signature embroidered Pony motif",
+    "price": 9129,
+    "category": "Long Sleeves",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
     "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAKirEdlaEs7LtvoZFMka6sIZ1Pn2PuXHxNJtmELphVD315URIRiBLXOKwirHf5Ly51XdUjpHe4eGwwV9e7z6UwDhLvBxhV6dV1H8QODYAX7QNdXCJBV_zl7SXE7ckNYpm2Bf2gvW_K0Z1rWct2kGzfW1ownCxeo9DjBjphjsqDY9uuT17pKZoKPJzwBwfl4Y2S9KbUD7OzcR-A3exjMb3TCuGeXOkfoRz7b93iKC69"
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356521/storefront/products/wuvozkcxfsjhbu4bhewp.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356521/storefront/products/d6orctu5gjrlqx0pna9o.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356521/storefront/products/wobqgyyzoqhkcsri27gb.jpg"
     ],
-    "colors": ["Olive", "Charcoal"],
+    "colors": ["Blue", "Purple", "Grey"],
+    "sizes": ["S", "M", "L", "XL"],
+    "hasVariants": false,
+    "variants": [],
+    "stockCount": 11,
+    "reservedCount": 0,
+    "lowStockThreshold": 3,
+    "isFeatured": true,
+    "isActive": true,
+    "details": []
+  },
+  {
+    "id": "6b02eeaf9b825e57b73b85ce",
+    "slug": "puma-team-mens-track-jacket",
+    "name": "PUMA TEAM Men's Track Jacket",
+    "description": "Lightweight, breathable, and built for everyday movement. Featuring a full-zip front, stand-up collar, side pockets, and signature PUMA branding, this versatile jacket transitions effortlessly from warm-ups to casual street wear.",
+    "price": 5200,
+    "category": "Jackets",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
+    "images": [
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354274/storefront/products/xsoe0hc9sjz3mjtivpg9.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354274/storefront/products/cvgw4fv5lpdo93knpsyp.jpg"
+    ],
+    "colors": ["Black", "Sand"],
     "sizes": ["S", "M", "L", "XL"],
     "hasVariants": false,
     "variants": [],
     "stockCount": 9,
     "reservedCount": 0,
-    "lowStockThreshold": 4,
-    "isFeatured": true,
-    "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Brushed organic twill", "Corozo nut matte buttons", "Dual chest utility pockets"] },
-      { "title": "FIT & SIZE", "content": ["Relaxed layering fit."] },
-      { "title": "FABRIC & CARE", "content": ["100% Cotton Twill."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days."] }
-    ]
-  },
-  {
-    "id": "prod-quilted-recovery-vest",
-    "slug": "quilted-recovery-vest",
-    "name": "Quilted Recovery Vest",
-    "description": "Featherlight insulated core warmer designed for air-conditioned studios and crisp mornings.",
-    "price": 2890,
-    "category": "Jackets",
-    "collectionSlug": "outer-layers",
-    "collectionName": "Outer Layers",
-    "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC_-DT7fxijBfGMm1MOBeLgmYTS2a1TWbDxcG3Xv6dis454advh9s6CObM3RDRSxgBSc-qS9WQM4YAsprf_zTwufYjTRw-toVaFrgADodiPuc0fpjKHouzFIFZKQABvTyAoOFzRUIsMlp1z75QekTfnyJXuqvlfyZ_9XFu4FZIkHRl_YGMsPes1Nb-2iTHfLUP41zCH2wFFjJJ__9IX0qFD5ZzZjFRXGt1V54se2zii"
-    ],
-    "colors": ["Charcoal"],
-    "sizes": ["S", "M", "L", "XL"],
-    "hasVariants": false,
-    "variants": [],
-    "stockCount": 2,
-    "reservedCount": 2,
     "lowStockThreshold": 3,
     "isFeatured": true,
     "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Recycled micro-ripstop shell", "Lightweight synthetic baffle fill", "Packable inner pocket"] },
-      { "title": "FIT & SIZE", "content": ["True to size."] },
-      { "title": "FABRIC & CARE", "content": ["100% Recycled Nylon."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Restocking soon."] }
-    ]
+    "details": []
   },
   {
-    "id": "prod-ribbed-sports-bra",
-    "slug": "ribbed-sports-bra",
-    "name": "Ribbed Sports Bra",
-    "description": "Medium-support sculpted studio bra in breathable ribbed jersey.",
-    "price": 1190,
-    "category": "Bras",
-    "collectionSlug": "studio-training",
-    "collectionName": "Studio & Training",
+    "id": "6b00827d3625afd78677ea8b",
+    "slug": "cloudvista",
+    "name": "Men's Cloudvista 3",
+    "description": "Men's Cloudvista 3",
+    "price": 9900,
+    "category": "Shoes",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
     "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDqTA-qu6pz_IS29LPWrsjeSVP2PSVDn9fezHgB_Fqt96w19C2u-lbtP_hr69wl5wtZPsUsLmE3CpYa6UZigMYawClEIacfROzD7Q2vsDSEysr4eXGoTH4HIsDVTCzVU4-1mmLlZokPw_5M-E1QvHYVIosegU69r5Uv5l9Tnvg9bmaVw8CaNXZwrFQoAES-rIxchwwInD9Okpmvv2425St5XyV10Qx35mb9jrtWlkz9"
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795195490/storefront/products/rap8tetumggjgyrlh35i.png"
     ],
-    "colors": ["Olive", "Black"],
-    "sizes": ["S", "M", "L"],
+    "colors": ["White", "Blue"],
+    "sizes": ["UK 10", "UK 11", "UK 12"],
     "hasVariants": false,
     "variants": [],
-    "stockCount": 16,
+    "stockCount": 1,
     "reservedCount": 0,
-    "lowStockThreshold": 4,
-    "isFeatured": false,
+    "lowStockThreshold": 1,
+    "isFeatured": true,
     "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["Removable soft cups", "Wide supportive underband", "Sweat-wicking ribbed finish"] },
-      { "title": "FIT & SIZE", "content": ["Snug supportive fit."] },
-      { "title": "FABRIC & CARE", "content": ["78% Nylon, 22% Elastane."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days."] }
-    ]
+    "details": []
   },
   {
-    "id": "prod-movement-windbreaker",
-    "slug": "movement-windbreaker",
-    "name": "Movement Windbreaker",
-    "description": "Packable storm-ready outer shell with ventilated back yoke for tropical downpours.",
-    "price": 3490,
-    "category": "Jackets",
-    "collectionSlug": "outer-layers",
-    "collectionName": "Outer Layers",
+    "id": "6b02fad29b825e57b73b866a",
+    "slug": "adidas-kit-small-logo-sweatshirt",
+    "name": "Adidas Kit Small Logo Sweatshirt",
+    "description": "Soft French terry fabric with a clean, minimalist finish for everyday comfort and athletic style.\n\n• Material: 100% Cotton French terry\n• Fit: Regular fit\n• Neckline & Trims: Classic ribbed crewneck collar, cuffs, and hem\n• Design: Subtle embroidered adidas 3 Bar Logo on the chest",
+    "price": 3200,
+    "category": "Sweatshirts",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
     "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCdQQHm63FefDAPEvqX0CdNZxCrXDakKFeNRUNOVd1rAXm6IeT--kw8zgbNpe--RyCfqRb5G095IKXiY96Hc8aUQV_ZkA2rhe565XYwwFdeyNVVKEoQBuJhI-SYOlPRRquWgtyeBUP1v1vGMs2OeWKC17n6EX_Ynbus2O5Rh1w1ypt7-ogef6sWbJzeceVTeQGUcKoahn9zs_7BvqPnDU-Fi4g-UutxNUVSG2GkSQjT"
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795357419/storefront/products/klgca8d6iyvspsqxgjkz.jpg"
     ],
-    "colors": ["Black", "Olive"],
+    "colors": ["Blue"],
     "sizes": ["S", "M", "L", "XL"],
     "hasVariants": false,
     "variants": [],
-    "stockCount": 3,
+    "stockCount": 10,
     "reservedCount": 0,
     "lowStockThreshold": 5,
     "isFeatured": false,
     "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["DWR water-resistant finish", "Adjustable bungee hem", "Underarm laser vents"] },
-      { "title": "FIT & SIZE", "content": ["Relaxed athletic fit."] },
-      { "title": "FABRIC & CARE", "content": ["100% Ripstop Nylon."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days."] }
-    ]
+    "details": []
   },
   {
-    "id": "prod-performance-legging",
-    "slug": "performance-legging",
-    "name": "Performance Legging",
-    "description": "High-rise matte compression legging with zero-front-seam construction.",
-    "price": 2190,
-    "category": "Leggings",
-    "collectionSlug": "studio-training",
-    "collectionName": "Studio & Training",
+    "id": "6b02fa339b825e57b73b8661",
+    "slug": "adidas-sst-adicolor-denim-tracktop",
+    "name": "Adidas SST Adicolor Denim Tracktop",
+    "description": "Heritage track silhouette in durable cotton denim with a loose fit for easy everyday layering.\n\n• Material: 100% Cotton denim body; 98% Recycled Polyester, 2% Elastane ribbed trims\n• Fit: Loose fit for easy layering\n• Collar & Closure: Full-zip front closure with classic ribbed SST bomber collar\n• Design: Signature 3-Stripes along the sleeves, embroidered Trefoil logo, and side pockets",
+    "price": 2589,
+    "category": "Jackets",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
     "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCMXZS6Hl_zwRz_mYn86YcoQKnxmcDOQSjsFRMcY3GtWOKLBWYJQ6DP7WXWjhPUdpzYJ9gSzRs2qJYbm2SUaMT5zaRXS_BbCunz-aVF7XLiRzlDFNaekmjC7aZ-XM7KLMcd2nRbdZZjNrYEkh_8746BnQA15n-glGGwV2miWIC_sQ9-jl-F35Wu0p2h7TZkrY6vLzxGYCRlLIRDoHXXPa4YDoaJM5vzy2yjUkTKLCUZ"
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795358070/storefront/products/j8c6cs4nm5rlvfo4v4az.jpg"
     ],
-    "colors": ["Charcoal", "Black"],
-    "sizes": ["S", "M", "L"],
+    "colors": ["Black"],
+    "sizes": ["S", "M", "L", "XL"],
     "hasVariants": false,
     "variants": [],
-    "stockCount": 11,
-    "reservedCount": 1,
-    "lowStockThreshold": 4,
+    "stockCount": 13,
+    "reservedCount": 0,
+    "lowStockThreshold": 5,
     "isFeatured": false,
     "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["7/8 ankle length", "High-rise waistband", "Squat-proof matte interlock"] },
-      { "title": "FIT & SIZE", "content": ["Compressive fit. Size up if between sizes."] },
-      { "title": "FABRIC & CARE", "content": ["75% Recycled Polyamide, 25% Elastane."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days."] }
-    ]
+    "details": []
   },
   {
-    "id": "prod-minimal-tee",
-    "slug": "minimal-tee",
-    "name": "Minimal Tee",
-    "description": "240gsm combed jersey crewneck tee with a clean drape and zero branding.",
+    "id": "6b02f59c9b825e57b73b8608",
+    "slug": "salomon-xt-6",
+    "name": "Salomon XT-6",
+    "description": "Trail-ready Sportstyle sneaker with plush cushioning, lightweight stability, and all-day comfort on city streets and trails.\n\n• Material: Abrasion-resistant TPU film and breathable single-layer mesh upper\n• Cushioning: Dual-density EVA midsole for soft landings and long-lasting support\n• Technology: Agile Chassis™ System (ACS) for stability and Quicklace™ one-pull tightening\n• Outsole: Mud Contagrip® rubber with deep lugs for reliable grip on city streets and trails",
+    "price": 13599,
+    "category": "Shoes",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
+    "images": [
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356071/storefront/products/wicdmtwdfp5atny4eekb.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356071/storefront/products/j9c7khjdafhbxkdn5th5.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795356071/storefront/products/jpaea2pn12pavh3zwbc0.jpg"
+    ],
+    "colors": ["White", "Black", "Plum Kitten"],
+    "sizes": ["UK 9", "UK 10", "UK 11"],
+    "hasVariants": false,
+    "variants": [],
+    "stockCount": 13,
+    "reservedCount": 0,
+    "lowStockThreshold": 5,
+    "isFeatured": false,
+    "isActive": true,
+    "details": []
+  },
+  {
+    "id": "6b02f4109b825e57b73b85ff",
+    "slug": "adidas-club-tennis-3-stripes-polo-shirt",
+    "name": "Adidas Club Tennis 3-Stripes Polo Shirt",
+    "description": "Lightweight, breathable sporty polo that moves naturally with you from casual rallies to warm-weather days out.\n\n• Material: 100% Recycled Polyester\n• Fit: Regular fit with shoulder-freeing FreeLift design\n• Technology: Breathable mesh underarm gussets for added airflow and ease of movement\n• Design: Two-button polo collar with iconic floating 3-Stripes on the sleeves",
     "price": 990,
     "category": "T-Shirts",
     "collectionSlug": "yourbrand-core",
     "collectionName": "YourBrand Core",
     "images": [
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBGYvx3OeyHc8zo1Z9JEoOgc0h-iDKV14sORvqsf6BR1ow25lJOv9AJEBC3kmUoAWCYJNGQvUMawVbA8jXXFgnnco0XxXbt3p4IEqlTNmKN6ZDscSq0Valcz-1SVYuOFYO1cIxOertvi7fLIdPY0dn0CQS8IFak7HQDYJ4tguXIAezWrBTLeQOHlH_QQv6CTWwE15Gq0YrFPn8SnZ_X7wihVJkgKXkUmJdSEfumrsOU",
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAplRVeZsR5TBuhuZGhxRtqMpK0nImy_EqF5t-2Jk2h11fbGOCN-sYIrXpKHGgTwHB6710q9RhRxuuRgKLev2rXPIzXs8PP-HBI4CoTrVAP1nyq2LeZAG0JZxhx8Xx6BDdbs834l7iKLbtxLAbrTi9BaC0JSgHqt8Wf_ietRSXZWsgGYT5qsWOhYX9PCFBIC5RNUxtsVm1FtPvpZYa_sDwJnIZuBUCkXKFcOC5fD3CQ"
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795355637/storefront/products/lo0bzruowi6avh6zt5de.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795355636/storefront/products/wrlnl5pcrixf3gyyph8z.jpg"
     ],
-    "colors": ["White", "Olive"],
-    "sizes": ["S", "M", "L", "XL"],
+    "colors": ["Black", "White"],
+    "sizes": ["XS", "S", "M", "L", "XL"],
     "hasVariants": false,
     "variants": [],
-    "stockCount": 25,
+    "stockCount": 9,
     "reservedCount": 0,
     "lowStockThreshold": 5,
     "isFeatured": false,
     "isActive": true,
-    "details": [
-      { "title": "PRODUCT DETAILS", "content": ["240gsm compact combed jersey", "1x1 ribbed neckline", "Pre-washed for zero shrinkage"] },
-      { "title": "FIT & SIZE", "content": ["Everyday regular fit."] },
-      { "title": "FABRIC & CARE", "content": ["100% Organic Cotton."] },
-      { "title": "SHIPPING & RETURNS", "content": ["Ships within 1-2 business days."] }
-    ]
+    "details": []
+  },
+  {
+    "id": "6b02f2d69b825e57b73b85eb",
+    "slug": "lacoste-novak-djokovic-player-polo",
+    "name": "Lacoste Tennis x Novak Djokovic Player Version Polo Shirt",
+    "description": "Breathable, ultralight court-inspired polo that feels smooth against the skin and keeps you cool and comfortable all day.\n\n• Material: 92% Recycled Polyester, 8% Elastane (143 g ultralight jersey)\n• Fit: Regular fit\n• Technology: Moisture-wicking Ultra Dry stretch knit with chafe-free heat-bonded seams\n• Design: Flat abstract tennis court print with signature silicone crocodile on the chest",
+    "price": 9599,
+    "category": "T-Shirts",
+    "collectionSlug": "yourbrand-core",
+    "collectionName": "YourBrand Core",
+    "images": [
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354957/storefront/products/h9gpcxibegu0oeuxpbx4.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354956/storefront/products/swcyj3l0p93voqjg03ay.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354957/storefront/products/bbyhsn0htc9aehw5xcqa.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354957/storefront/products/mf8lwafdudmfnyxiqfcg.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354957/storefront/products/qipohyo4ypiuczqw2vlf.jpg",
+      "https://res.cloudinary.com/gxlwbe9e/image/upload/f_auto,q_auto/v1795354957/storefront/products/jilsnwg9cd50o32n1k84.jpg"
+    ],
+    "colors": ["Overview/Argentine Blue", "Fluorine Green/Sinople", "Opera/Expresso"],
+    "sizes": ["S", "M", "L", "XL"],
+    "hasVariants": false,
+    "variants": [],
+    "stockCount": 10,
+    "reservedCount": 0,
+    "lowStockThreshold": 3,
+    "isFeatured": false,
+    "isActive": true,
+    "details": []
   }
 ]
