@@ -6,7 +6,6 @@ import { Link, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { fetchProductBySlug, fetchProducts } from '@/adapters/catalogAdapter';
 import { executeAddToBagOrInquiry } from '@/adapters/checkoutAdapter';
-import { InventoryBadge } from '@/components/commerce/InventoryBadge';
 import { ProductCard } from '@/components/commerce/ProductCard';
 import {
   Accordion,
@@ -19,8 +18,7 @@ import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { trackAddToCart } from '@/lib/analytics';
-import { formatPrice, getInventoryStatus } from '@/lib/format';
+import { formatPrice } from '@/lib/format';
 import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function ProductDetailPage() {
@@ -98,26 +96,16 @@ export function ProductDetailPage() {
     );
   }
 
-  const usesLiveInventory = storeConfig.features.useDatabaseCMS;
-  const inventory = getInventoryStatus(product, activeVariant?.sku);
-  const isSoldOut = usesLiveInventory && inventory.status === 'sold_out';
-  const maxQty = usesLiveInventory ? Math.max(1, inventory.available) : 99;
+  const maxQty = 99;
 
   const handlePrimaryAction = () => {
-    if (isSoldOut) return;
-    const outcome = executeAddToBagOrInquiry({
+    executeAddToBagOrInquiry({
       product,
       variant: activeVariant,
+      size: selectedSize || undefined,
+      color: selectedColor || undefined,
       quantity,
     });
-    if (outcome === 'added_to_bag') {
-      trackAddToCart({
-        productId: product.id,
-        name: product.name,
-        price: product.price,
-        quantity,
-      });
-    }
   };
 
   const handleShare = async () => {
@@ -130,17 +118,11 @@ export function ProductDetailPage() {
   };
 
   const social = content.socialLinks ?? storeConfig.meta.socialLinks;
-  const socialInquiryLabel = social.messenger?.trim()
+  const ctaLabel = social.messenger?.trim()
     ? 'Inquire via Messenger'
     : social.viber?.trim()
       ? 'Inquire via Viber'
       : 'Inquire to Order';
-
-  const ctaLabel = isSoldOut
-    ? 'Sold Out'
-    : storeConfig.features.checkoutMode === 'social_inquiry'
-      ? socialInquiryLabel
-      : 'Add to Bag';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-8 pb-28 lg:pb-16">
@@ -186,7 +168,6 @@ export function ProductDetailPage() {
               <span className="text-lg font-medium text-foreground">
                 {formatPrice(product.price)}
               </span>
-              <InventoryBadge product={product} variantSku={activeVariant?.sku} showAvailable />
             </div>
           </div>
 
@@ -264,7 +245,7 @@ export function ProductDetailPage() {
               <button
                 type="button"
                 aria-label="Increase quantity"
-                disabled={quantity >= maxQty || isSoldOut}
+                disabled={quantity >= maxQty}
                 onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
                 className="min-h-[44px] w-11 flex items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-40"
               >
@@ -275,7 +256,6 @@ export function ProductDetailPage() {
 
           <Button
             type="button"
-            disabled={isSoldOut}
             onClick={handlePrimaryAction}
             className="w-full min-h-[48px] rounded-none text-xs font-semibold tracking-wider uppercase"
           >
@@ -364,7 +344,6 @@ export function ProductDetailPage() {
         </div>
         <Button
           type="button"
-          disabled={isSoldOut}
           onClick={handlePrimaryAction}
           className="min-h-[44px] px-6 rounded-none text-xs font-semibold uppercase tracking-wider"
         >

@@ -1,7 +1,5 @@
 import type { Product } from '@shared/types';
 import fallbackCatalog from '@tenant/fallback.catalog.json';
-import { storeConfig } from '@tenant/store.config';
-import { apiRequest } from '@/lib/api';
 
 export interface ProductQueryParams {
   category?: string;
@@ -91,29 +89,9 @@ function filterFallbackProducts(items: Product[], params?: ProductQueryParams): 
 }
 
 export async function fetchProducts(params?: ProductQueryParams): Promise<Product[]> {
-  if (!storeConfig.features.useDatabaseCMS) {
-    return filterFallbackProducts(getFallbackProducts(), params);
-  }
-
-  const searchParams = new URLSearchParams();
-  if (params?.category) searchParams.set('category', params.category);
-  if (params?.collection) searchParams.set('collection', params.collection);
-  if (params?.color) searchParams.set('color', params.color);
-  if (params?.size) searchParams.set('size', params.size);
-  if (params?.search) searchParams.set('search', params.search);
-  if (params?.featured) searchParams.set('featured', 'true');
-  if (params?.sort) searchParams.set('sort', params.sort);
-  if (typeof params?.minPrice === 'number') searchParams.set('minPrice', String(params.minPrice));
-  if (typeof params?.maxPrice === 'number') searchParams.set('maxPrice', String(params.maxPrice));
-
-  const qs = searchParams.toString();
-  return apiRequest<Product[]>(`/products${qs ? `?${qs}` : ''}`);
+  return filterFallbackProducts(getFallbackProducts(), params);
 }
 
 export async function fetchProductBySlug(slug: string): Promise<Product | null> {
-  if (!storeConfig.features.useDatabaseCMS) {
-    return getFallbackProducts().find((p) => p.slug === slug && p.isActive) ?? null;
-  }
-
-  return apiRequest<Product>(`/products/${encodeURIComponent(slug)}`);
+  return getFallbackProducts().find((p) => p.slug === slug && p.isActive) ?? null;
 }

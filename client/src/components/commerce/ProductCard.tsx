@@ -1,9 +1,6 @@
 import type { Product } from '@shared/types';
-import { storeConfig } from '@tenant/store.config';
 import { Link } from 'react-router-dom';
-import { InventoryBadge } from '@/components/commerce/InventoryBadge';
-import { formatPrice, getInventoryStatus } from '@/lib/format';
-import { cn } from '@/lib/utils';
+import { formatPrice } from '@/lib/format';
 
 interface ProductCardProps {
   product: Product;
@@ -11,9 +8,6 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { status } = getInventoryStatus(product);
-  const isSoldOut = storeConfig.features.useDatabaseCMS && status === 'sold_out';
-
   return (
     <Link
       to={`/products/${product.slug}`}
@@ -25,19 +19,13 @@ export function ProductCard({ product }: ProductCardProps) {
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
-            className={cn(
-              'w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]',
-              isSoldOut && 'opacity-70 grayscale-[35%]'
-            )}
+            className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground uppercase tracking-wider">
             No Image
           </div>
         )}
-        <div className="absolute top-2.5 left-2.5">
-          <InventoryBadge product={product} />
-        </div>
       </div>
 
       <div className="space-y-1 text-left">

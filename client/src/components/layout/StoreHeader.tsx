@@ -1,5 +1,5 @@
 import { storeConfig } from '@tenant/store.config';
-import { ArrowRight, ChevronDown, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fetchProducts } from '@/adapters/catalogAdapter';
@@ -13,13 +13,11 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { useCartStore } from '@/store/useCartStore';
 import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function StoreHeader() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { items, openDrawer } = useCartStore();
   const { content } = useStoreContentStore();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -30,8 +28,6 @@ export function StoreHeader() {
   const [navOffset, setNavOffset] = useState(0);
   const [availableCategories, setAvailableCategories] = useState<string[]>([]);
 
-  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const usesCart = storeConfig.features.checkoutMode === 'direct_order_form';
   const showTierShowcase = Boolean(
     storeConfig.features.enableTierShowcase && storeConfig.tierShowcase
   );
@@ -300,23 +296,6 @@ export function StoreHeader() {
             >
               <Search className="w-5 h-5 stroke-[1.6]" />
             </Button>
-
-            {usesCart && (
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Shopping bag"
-                onClick={openDrawer}
-                className="relative min-h-[44px] min-w-[44px]"
-              >
-                <ShoppingBag className="w-5 h-5 stroke-[1.6]" />
-                {itemCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-semibold">
-                    {itemCount}
-                  </span>
-                )}
-              </Button>
-            )}
 
             {showTierShowcase && (
               <Link

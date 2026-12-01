@@ -4,7 +4,6 @@ interface AssetsBinding {
 
 interface Env {
   ASSETS: AssetsBinding;
-  API_ORIGIN?: string;
   CANONICAL_HOST?: string;
 }
 
@@ -25,43 +24,6 @@ export default {
       redirectUrl.hostname = canonicalHost;
       redirectUrl.port = '';
       return Response.redirect(redirectUrl.toString(), 301);
-    }
-
-    if (incomingUrl.pathname.startsWith('/api/')) {
-      const apiOrigin = env.API_ORIGIN?.trim().replace(/\/+$/, '');
-      if (!apiOrigin) {
-        return new Response(
-          JSON.stringify({
-            success: false,
-            message: 'API_ORIGIN environment variable is not configured on Cloudflare Worker',
-          }),
-          {
-            status: 500,
-            headers: { 'Content-Type': 'application/json' },
-          }
-        );
-      }
-
-      const targetUrl = `${apiOrigin}${incomingUrl.pathname}${incomingUrl.search}`;
-      const headers = new Headers(request.headers);
-      headers.delete('host');
-
-      const method = request.method.toUpperCase();
-      const hasBody = method !== 'GET' && method !== 'HEAD';
-
-      const upstreamResponse = await fetch(targetUrl, {
-        method,
-        headers,
-        body: hasBody ? request.body : undefined,
-        redirect: 'manual',
-      });
-
-      const responseHeaders = new Headers(upstreamResponse.headers);
-      return new Response(upstreamResponse.body, {
-        status: upstreamResponse.status,
-        statusText: upstreamResponse.statusText,
-        headers: responseHeaders,
-      });
     }
 
     return env.ASSETS.fetch(request);

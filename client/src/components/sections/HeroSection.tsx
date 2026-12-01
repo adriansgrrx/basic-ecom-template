@@ -1,4 +1,3 @@
-import { storeConfig } from '@tenant/store.config';
 import { m } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { EDITORIAL_EASE, StaggerGroup, StaggerItem } from '@/components/motion/MotionPrimitives';
@@ -6,13 +5,11 @@ import { Button } from '@/components/ui/button';
 import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function HeroSection() {
-  const { content, loaded, hasCachedContent } = useStoreContentStore();
-  const canRenderHeroImage =
-    !storeConfig.features.useDatabaseCMS || loaded || hasCachedContent;
+  const { content } = useStoreContentStore();
 
   return (
     <section className="relative w-full min-h-[calc(100svh-6.5rem)] md:min-h-[calc(100svh-7.25rem)] bg-secondary overflow-hidden flex items-center justify-center">
-      {canRenderHeroImage && content.heroImage && (
+      {content.heroImage && (
         <m.img
           src={content.heroImage}
           alt={content.heroHeadline}
