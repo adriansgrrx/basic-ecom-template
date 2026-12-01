@@ -140,7 +140,7 @@ export function PlansPage() {
                           variant="outline"
                           className="text-xs font-medium px-2.5 py-0.5 shrink-0 inline-flex items-center gap-1"
                         >
-                          Live Demo
+                          View Demo
                           <ArrowUpRight className="w-3 h-3" />
                         </Badge>
                       ) : null}
