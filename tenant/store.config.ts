@@ -242,6 +242,7 @@ export const storeConfig: StoreConfig = {
         ],
         ctaLabel: 'Inquire about Growth',
         inheritsLabel: 'Everything in Basic, plus:',
+        demoUrl: 'https://growth.adrianesguerra.site',
         features: [
           'Private Admin Dashboard for mobile and desktop',
           'Shopping bag and PH delivery checkout with auto order numbers',

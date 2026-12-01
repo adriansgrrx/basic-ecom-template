@@ -190,6 +190,7 @@ export interface TierPlanCard {
   inheritsLabel?: string;
   features: string[];
   highlighted?: boolean;
+  demoUrl?: string;
 }
 
 export interface TierSeoExplainer {

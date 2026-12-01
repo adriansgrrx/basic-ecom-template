@@ -1,6 +1,6 @@
 import type { TierComparisonRow } from '@shared/types';
 import { storeConfig } from '@tenant/store.config';
-import { Check, Minus } from 'lucide-react';
+import { ArrowUpRight, Check, Minus } from 'lucide-react';
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -87,6 +87,7 @@ export function PlansPage() {
           {showcase.plans.map((plan) => {
             const isCurrentTier = plan.id === currentTier;
             const isFeatured = Boolean(plan.highlighted || isCurrentTier);
+            const demoUrl = !isCurrentTier ? plan.demoUrl?.trim() : undefined;
             const priceLabel = plan.priceYearly || plan.priceMonthly;
             const billingNote = plan.billingNoteYearly || plan.billingNoteMonthly;
             const inquiryHref = buildInquiryHref(plan.name, showcase.inquiryUrl);
@@ -94,8 +95,34 @@ export function PlansPage() {
             return (
               <Card
                 key={plan.id}
+                role={demoUrl ? 'link' : undefined}
+                tabIndex={demoUrl ? 0 : undefined}
+                aria-label={demoUrl ? `View ${plan.name} live demo` : undefined}
+                onClick={
+                  demoUrl
+                    ? (e) => {
+                        if ((e.target as HTMLElement).closest('a, button')) return;
+                        window.location.href = demoUrl;
+                      }
+                    : undefined
+                }
+                onKeyDown={
+                  demoUrl
+                    ? (e) => {
+                        if (e.target !== e.currentTarget) return;
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          window.location.href = demoUrl;
+                        }
+                      }
+                    : undefined
+                }
                 className={`flex flex-col rounded-sm shadow-none ${
                   isFeatured ? 'border-foreground' : 'border-border'
+                } ${
+                  demoUrl
+                    ? 'cursor-pointer transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
+                    : ''
                 }`}
               >
                 <CardHeader className="p-6 pb-6 space-y-5">
@@ -104,11 +131,19 @@ export function PlansPage() {
                       <h2 className="text-2xl font-semibold tracking-tight text-foreground leading-tight">
                         {plan.name}
                       </h2>
-                      {isCurrentTier && (
+                      {isCurrentTier ? (
                         <Badge variant="default" className="text-xs font-medium px-2.5 py-0.5 shrink-0">
                           Current Demo
                         </Badge>
-                      )}
+                      ) : demoUrl ? (
+                        <Badge
+                          variant="outline"
+                          className="text-xs font-medium px-2.5 py-0.5 shrink-0 inline-flex items-center gap-1"
+                        >
+                          Live Demo
+                          <ArrowUpRight className="w-3 h-3" />
+                        </Badge>
+                      ) : null}
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed">{plan.tagline}</p>
                   </div>
