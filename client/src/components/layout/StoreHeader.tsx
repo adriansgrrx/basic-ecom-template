@@ -1,18 +1,18 @@
 import { storeConfig } from '@tenant/store.config';
 import { ArrowRight, ChevronDown, Menu, Search, X } from 'lucide-react';
+import { AnimatePresence, m } from 'motion/react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { fetchProducts } from '@/adapters/catalogAdapter';
+import { EDITORIAL_EASE } from '@/components/motion/MotionPrimitives';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
 import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function StoreHeader() {
@@ -22,7 +22,9 @@ export function StoreHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [headerBottom, setHeaderBottom] = useState(0);
   const [activeNav, setActiveNav] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const headerContainerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const [navOffset, setNavOffset] = useState(0);
@@ -31,8 +33,6 @@ export function StoreHeader() {
   const showTierShowcase = Boolean(
     storeConfig.features.enableTierShowcase && storeConfig.tierShowcase
   );
-  const planNavLabel = storeConfig.tierShowcase?.navLabel || 'Plans';
-  const isPlansActive = location.pathname === '/plans';
 
   const navItems = content.navigation ?? storeConfig.navigation;
   const brandName = content.brandName || storeConfig.meta.brandName;
@@ -54,7 +54,30 @@ export function StoreHeader() {
     updateOffset();
     window.addEventListener('resize', updateOffset);
     return () => window.removeEventListener('resize', updateOffset);
-  }, []);
+  }, [navItems, activeNav]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const syncHeaderBottom = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+        return;
+      }
+      if (headerRef.current) {
+        setHeaderBottom(headerRef.current.getBoundingClientRect().bottom);
+      }
+    };
+    syncHeaderBottom();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('resize', syncHeaderBottom);
+    window.addEventListener('scroll', syncHeaderBottom, { passive: true });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('resize', syncHeaderBottom);
+      window.removeEventListener('scroll', syncHeaderBottom);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -88,19 +111,30 @@ export function StoreHeader() {
   useEffect(() => {
     setActiveNav(null);
     setSearchOpen(false);
+    setMobileMenuOpen(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    if (!searchOpen && !activeNav) return;
+    if (!searchOpen && !activeNav && !mobileMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSearchOpen(false);
         setActiveNav(null);
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [searchOpen, activeNav]);
+  }, [searchOpen, activeNav, mobileMenuOpen]);
+
+  const toggleMobileMenu = () => {
+    setActiveNav(null);
+    setSearchOpen(false);
+    if (!mobileMenuOpen && headerRef.current) {
+      setHeaderBottom(headerRef.current.getBoundingClientRect().bottom);
+    }
+    setMobileMenuOpen((prev) => !prev);
+  };
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -117,12 +151,34 @@ export function StoreHeader() {
 
   return (
     <>
-      <div
-        className="w-full py-2.5 px-4 text-center text-xs tracking-wider font-normal text-foreground/80 border-b border-border"
-        style={{ backgroundColor: 'var(--announcement-bg)' }}
-      >
-        {content.announcementText}
-      </div>
+      {(content.announcementText || showTierShowcase) && (
+        <div
+          className="w-full py-2.5 px-4 text-center text-xs tracking-wider font-normal text-foreground/80 border-b border-border"
+          style={{ backgroundColor: 'var(--announcement-bg)' }}
+        >
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-x-2.5 gap-y-1">
+            <span>
+              Want a storefront like this?{' '}
+              <Link
+                to="/plans"
+                className="underline underline-offset-4 font-medium text-foreground hover:opacity-75 transition-opacity"
+              >
+                See available plans
+              </Link>
+            </span>
+            {/* {content.announcementText && <span>{content.announcementText}</span>}
+            {showTierShowcase && (
+              <>
+                {content.announcementText && (
+                  <span className="hidden sm:inline text-foreground/30" aria-hidden="true">
+                    |
+                  </span>
+                )}
+              </>
+            )} */}
+          </div>
+        </div>
+      )}
 
       {(activeNavItem || searchOpen) && (
         <div
@@ -138,89 +194,27 @@ export function StoreHeader() {
       )}
 
       <header
-        className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border"
+        ref={headerRef}
+        className="sticky top-0 z-[45] bg-background/95 backdrop-blur-sm border-b border-border"
         onMouseLeave={() => setActiveNav(null)}
       >
         <div
           ref={headerContainerRef}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 md:h-20 flex items-center justify-between"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-16 md:h-20 grid grid-cols-[1fr_auto_1fr] items-center"
         >
-          <div className="flex items-center gap-3 md:gap-10">
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Open menu"
-                  className="md:hidden -ml-2 min-h-[44px] min-w-[44px] [&_svg]:size-5"
-                >
-                  <Menu className="w-5 h-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                side="left"
-                hideCloseButton
-                className="w-[280px] p-0 gap-0 flex flex-col bg-background"
-              >
-                <SheetHeader className="flex flex-row items-center justify-between space-y-0 px-6 py-4 border-b border-border shrink-0 text-left">
-                  <SheetTitle className="text-base font-bold tracking-[0.2em] uppercase flex items-center leading-none">
-                    {brandLogoUrl ? (
-                      <img
-                        src={brandLogoUrl}
-                        alt={brandName}
-                        className="h-8 w-auto max-w-[160px] object-contain"
-                      />
-                    ) : (
-                      brandName
-                    )}
-                  </SheetTitle>
-                  <SheetClose
-                    aria-label="Close menu"
-                    className="min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center rounded-sm text-foreground/80 hover:text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                  >
-                    <X className="h-6 w-6 stroke-[1.75]" />
-                    <span className="sr-only">Close</span>
-                  </SheetClose>
-                </SheetHeader>
-
-                <nav className="flex-1 overflow-y-auto px-6 pt-3 pb-5 flex flex-col space-y-1.5">
-                  {!navItems.some((item) => item.href === '/products') && (
-                    <Link
-                      to="/products"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="py-1.5 text-base font-medium leading-snug text-foreground hover:opacity-75 transition-opacity"
-                    >
-                      All Products
-                    </Link>
-                  )}
-                  {navItems.map((item) => (
-                    <div key={item.label} className="space-y-0.5">
-                      <Link
-                        to={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="py-1.5 block text-base font-medium leading-snug text-foreground hover:opacity-75 transition-opacity"
-                      >
-                        {item.label}
-                      </Link>
-                      {item.children && (
-                        <div className="pl-4 flex flex-col space-y-0 border-l border-border">
-                          {item.children.map((child) => (
-                            <Link
-                              key={child.label}
-                              to={child.href}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className="py-1 text-sm leading-snug text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                              {child.label}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
+          <div className="justify-self-start flex items-center">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-slider"
+              onClick={toggleMobileMenu}
+              className="md:hidden -ml-2 min-h-[44px] min-w-[44px] [&_svg]:size-5"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </Button>
 
             <Link
               to="/"
@@ -232,7 +226,33 @@ export function StoreHeader() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
-              className="text-base sm:text-xl tracking-[0.2em] font-bold text-foreground uppercase select-none whitespace-nowrap flex items-center"
+              className="hidden md:flex items-center text-base sm:text-xl tracking-[0.2em] font-bold text-foreground uppercase select-none whitespace-nowrap"
+            >
+              {brandLogoUrl ? (
+                <img
+                  src={brandLogoUrl}
+                  alt={brandName}
+                  className="h-7 sm:h-9 w-auto max-w-[170px] object-contain"
+                />
+              ) : (
+                brandName
+              )}
+            </Link>
+          </div>
+
+          <div className="justify-self-center flex items-center">
+            <Link
+              to="/"
+              onClick={(e) => {
+                setActiveNav(null);
+                setSearchOpen(false);
+                setMobileMenuOpen(false);
+                if (location.pathname === '/') {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="md:hidden flex items-center text-base sm:text-xl tracking-[0.2em] font-bold text-foreground uppercase select-none whitespace-nowrap"
             >
               {brandLogoUrl ? (
                 <img
@@ -245,7 +265,10 @@ export function StoreHeader() {
               )}
             </Link>
 
-            <nav ref={navRef} className="hidden md:flex items-center space-x-7 text-sm tracking-wide text-muted-foreground font-medium">
+            <nav
+              ref={navRef}
+              className="hidden md:flex items-center space-x-7 text-sm tracking-wide text-muted-foreground font-medium"
+            >
               {navItems.map((item) =>
                 item.children && item.children.length > 0 ? (
                   <Link
@@ -282,7 +305,7 @@ export function StoreHeader() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2.5 text-foreground shrink-0">
+          <div className="justify-self-end flex items-center gap-1 sm:gap-2.5 text-foreground shrink-0">
             <Button
               variant="ghost"
               size="icon"
@@ -290,27 +313,13 @@ export function StoreHeader() {
               aria-expanded={searchOpen}
               onClick={() => {
                 setActiveNav(null);
+                setMobileMenuOpen(false);
                 setSearchOpen((prev) => !prev);
               }}
-              className="min-h-[44px] min-w-[44px]"
+              className="-mr-2 md:mr-0 min-h-[44px] min-w-[44px]"
             >
               <Search className="w-5 h-5 stroke-[1.6]" />
             </Button>
-
-            {showTierShowcase && (
-              <Link
-                to="/plans"
-                aria-label={planNavLabel}
-                title={planNavLabel}
-                className={`inline-flex items-center justify-center h-9 px-3.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-sm whitespace-nowrap ${
-                  isPlansActive
-                    ? 'bg-primary text-primary-foreground ring-2 ring-foreground/25 ring-offset-2 ring-offset-background'
-                    : 'bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow'
-                }`}
-              >
-                {planNavLabel}
-              </Link>
-            )}
           </div>
         </div>
 
@@ -408,6 +417,89 @@ export function StoreHeader() {
           </div>
         )}
       </header>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <m.div
+            id="mobile-nav-slider"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+            style={{ top: `${headerBottom}px` }}
+            className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-background overflow-y-auto"
+          >
+            <nav className="px-6 py-4 flex flex-col">
+              {!navItems.some((item) => item.href === '/products') && (
+                <Link
+                  to="/products"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-h-[48px] py-3.5 border-b border-border flex items-center text-base font-medium text-foreground hover:opacity-75 transition-opacity"
+                >
+                  All Products
+                </Link>
+              )}
+              <Accordion type="single" collapsible className="w-full">
+                {navItems.map((item) =>
+                  item.children && item.children.length > 0 ? (
+                    <AccordionItem
+                      key={item.label}
+                      value={item.label}
+                      className="border-b border-border"
+                    >
+                      <AccordionTrigger className="min-h-[48px] py-3.5 text-base font-medium text-foreground hover:no-underline hover:opacity-75">
+                        {item.label}
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-3 pt-0">
+                        <div className="pl-3 flex flex-col border-l border-border">
+                          {item.children
+                            .filter(
+                              (child) =>
+                                !(
+                                  child.href === item.href &&
+                                  child.label.toLowerCase().startsWith('all ')
+                                )
+                            )
+                            .map((child) => (
+                              <Link
+                                key={child.label}
+                                to={child.href}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="min-h-[44px] py-2 flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
+                              >
+                                {child.label}
+                              </Link>
+                            ))}
+                          <Link
+                            to={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="min-h-[44px] py-2 flex items-center gap-1.5 text-sm font-medium text-foreground hover:opacity-70 transition-opacity"
+                          >
+                            <span>View All {item.label}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      to={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="min-h-[48px] py-3.5 border-b border-border flex items-center text-base font-medium text-foreground hover:opacity-75 transition-opacity"
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
+              </Accordion>
+            </nav>
+          </m.div>
+        )}
+      </AnimatePresence>
 
       {searchOpen && (
         <div
