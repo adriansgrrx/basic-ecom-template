@@ -176,7 +176,7 @@ export function EditorialExtraSections() {
         </section>
       )}
 
-      {storeConfig.features.enableNewsletter && (
+      {/* {storeConfig.features.enableNewsletter && (
         <section
           className="text-white py-20 px-6"
           style={{ backgroundColor: 'var(--footer-bg)' }}
@@ -226,7 +226,7 @@ export function EditorialExtraSections() {
             </form>
           </Reveal>
         </section>
-      )}
+      )} */}
     </>
   );
 }
