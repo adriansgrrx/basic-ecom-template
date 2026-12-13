@@ -1,6 +1,5 @@
 import { storeConfig } from '@tenant/store.config';
-import { useMemo, useState, type CSSProperties, type FormEvent } from 'react';
-import { toast } from 'sonner';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Reveal } from '@/components/motion/MotionPrimitives';
 import {
   Accordion,
@@ -8,16 +7,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { useStoreContentStore } from '@/store/useStoreContentStore';
 
 export function EditorialExtraSections() {
   const { content } = useStoreContentStore();
-  const [email, setEmail] = useState('');
-  const [newsletterError, setNewsletterError] = useState('');
   const [isMarqueePaused, setIsMarqueePaused] = useState(false);
 
   const quoteCount = content.pressQuotes.length;
@@ -34,22 +29,6 @@ export function EditorialExtraSections() {
   }, [content.pressQuotes, quoteCount]);
 
   const marqueeDurationSeconds = Math.max(32, trackQuotes.length * 7);
-
-  const handleNewsletter = (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed) {
-      setNewsletterError('Enter your email address.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setNewsletterError('Enter a valid email address.');
-      return;
-    }
-    setNewsletterError('');
-    toast.success('Subscribed.');
-    setEmail('');
-  };
 
   return (
     <>
